@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        /* Full-viewport locked stage layout with zero page scrollbars */
         html, body {
             width: 100vw;
             height: 100vh;
@@ -29,19 +30,24 @@
                 #061c15;
         }
 
-        /* Custom sleek scrollbar inside the textarea only */
-        textarea::-webkit-scrollbar {
+        /* Custom sleek scrollbar inside the textarea and extracted chips strip */
+        textarea::-webkit-scrollbar,
+        #extractedChips::-webkit-scrollbar {
             width: 6px;
+            height: 6px;
         }
-        textarea::-webkit-scrollbar-track {
+        textarea::-webkit-scrollbar-track,
+        #extractedChips::-webkit-scrollbar-track {
             background: rgba(6, 24, 18, 0.6);
             border-radius: 9999px;
         }
-        textarea::-webkit-scrollbar-thumb {
+        textarea::-webkit-scrollbar-thumb,
+        #extractedChips::-webkit-scrollbar-thumb {
             background: rgba(217, 119, 6, 0.55);
             border-radius: 9999px;
         }
-        textarea::-webkit-scrollbar-thumb:hover {
+        textarea::-webkit-scrollbar-thumb:hover,
+        #extractedChips::-webkit-scrollbar-thumb:hover {
             background: rgba(251, 191, 36, 0.85);
         }
 
@@ -89,11 +95,11 @@
 
         /* Modal pop-in animation */
         @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         .modal-animate {
-            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
@@ -140,7 +146,7 @@
             </div>
 
             <!-- Audio Toggle Button -->
-            <button id="soundToggleBtn" onclick="toggleSound()" title="Attiva / Disattiva Suoni Natalizi" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-amber-500/30 text-amber-200 text-xs font-semibold transition cursor-pointer shadow">
+            <button id="soundToggleBtn" type="button" onclick="toggleSound()" title="Attiva / Disattiva Suoni Natalizi" class="pointer-events-auto shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-amber-500/30 text-amber-200 text-xs font-semibold transition cursor-pointer shadow">
                 <svg id="soundOnIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
                 </svg>
@@ -155,10 +161,10 @@
         <!-- CENTER STAGE: Maximum-Size Responsive Wheel Container -->
         <div id="wheelStage" class="flex-1 flex items-center justify-center relative my-1 min-h-0 w-full overflow-hidden">
             <div id="wheelWrapper" class="relative flex items-center justify-center wheel-glow">
-                <canvas id="wheelCanvas" class="block rounded-full cursor-pointer" onclick="triggerSpin()"></canvas>
+                <canvas id="wheelCanvas" class="pointer-events-auto block rounded-full cursor-pointer" onclick="triggerSpin()"></canvas>
 
                 <!-- Center Festive SPIN Hub Button -->
-                <button id="centerSpinBtn" onclick="triggerSpin()" class="spin-pulse absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-rose-700 via-red-900 to-rose-950 border-4 border-amber-300 shadow-[0_0_28px_rgba(251,191,36,0.65)] flex flex-col items-center justify-center text-white font-black tracking-wider hover:scale-105 active:scale-95 transition-transform cursor-pointer z-20 group">
+                <button id="centerSpinBtn" type="button" onclick="triggerSpin()" class="spin-pulse pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-rose-700 via-red-900 to-rose-950 border-4 border-amber-300 shadow-[0_0_28px_rgba(251,191,36,0.65)] flex flex-col items-center justify-center text-white font-black tracking-wider hover:scale-105 active:scale-95 transition-transform cursor-pointer z-20 group">
                     <span class="font-festive text-xs sm:text-sm lg:text-base text-amber-200 group-hover:text-white drop-shadow">GIRA!</span>
                     <span class="text-[8px] lg:text-[9px] text-amber-300/80 font-bold uppercase tracking-widest">Natale</span>
                 </button>
@@ -205,7 +211,7 @@
                 </h2>
 
                 <!-- Subtle Quick Remove Last Winner Badge (visible if modal closed without removing) -->
-                <button id="sidebarRemoveLastBtn" onclick="removeLastWinnerFromWheel()" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-900/80 hover:bg-rose-700 border border-rose-500/50 text-[11px] font-bold text-rose-100 transition cursor-pointer truncate max-w-[165px]" title="Escludi l'ultimo vincitore dalla ruota">
+                <button id="sidebarRemoveLastBtn" type="button" onclick="removeLastWinnerFromWheel()" class="pointer-events-auto hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-900/85 hover:bg-rose-700 border border-rose-500/50 text-[11px] font-bold text-rose-100 transition cursor-pointer truncate max-w-[175px]" title="Escludi l'ultimo vincitore dalla ruota (resta nella lista)">
                     <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     <span class="truncate">Escludi: <strong id="sidebarLastWinnerName"></strong></span>
                 </button>
@@ -213,12 +219,12 @@
 
             <!-- Micro-controls: Mescola & Ricomincia Giro Completo -->
             <div class="flex items-center justify-between gap-1.5">
-                <button onclick="shuffleLines()" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-amber-500/25 text-amber-100 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shrink-0" title="Mescola casualmente le righe">
+                <button type="button" onclick="shuffleLines()" class="pointer-events-auto px-2.5 py-1.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-amber-500/25 text-amber-100 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shrink-0" title="Mescola casualmente le righe">
                     <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     <span>Mescola</span>
                 </button>
 
-                <button id="restartRoundBtn" onclick="restartFullRound()" disabled class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 disabled:pointer-events-none border border-amber-400/45 text-amber-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer truncate" title="Rimetti tutti i nomi della lista sulla ruota">
+                <button id="restartRoundBtn" type="button" onclick="restartFullRound()" disabled class="pointer-events-auto px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/30 to-yellow-500/25 hover:from-amber-500/45 hover:to-yellow-500/35 disabled:opacity-40 disabled:pointer-events-none border border-amber-300/60 text-amber-100 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer truncate shadow" title="Rimetti tutti i nomi della lista sulla ruota">
                     <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     <span class="truncate">Ricomincia Giro Completo</span>
                 </button>
@@ -248,22 +254,23 @@ Francesca Gallo — Stanza 104
 Gabriele Fontana — Stanza 309</textarea>
         </div>
 
-        <!-- Compact Extracted / Eliminated Chips Bar (Click any pill to restore a single person) -->
-        <div id="extractedSection" class="hidden shrink-0 mb-2 bg-rose-950/45 border border-rose-500/30 rounded-xl p-2">
-            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-rose-200/80 mb-1.5 px-0.5">
-                <span>Già estratti (<span id="extractedCount">0</span>) — clicca per reinserire</span>
+        <!-- Excluded From Wheel Chips (Names stay in the textarea above; click chip to restore individually or click Ricomincia Giro Completo) -->
+        <div id="extractedSection" class="hidden shrink-0 mb-2 bg-rose-950/50 border border-rose-500/35 rounded-xl p-2">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-rose-200/90 mb-1.5 px-0.5">
+                <span>Già estratti (<span id="extractedCount">0</span>) — restano in lista</span>
+                <button type="button" onclick="restartFullRound()" class="pointer-events-auto text-amber-300 hover:text-amber-200 underline cursor-pointer shrink-0">Ricomincia Giro Completo</button>
             </div>
-            <div id="extractedChips" class="flex flex-wrap gap-1 max-h-14 overflow-y-auto pr-0.5"></div>
+            <div id="extractedChips" class="flex flex-wrap gap-1 max-h-16 overflow-y-auto pr-0.5"></div>
         </div>
 
         <!-- Bottom Sidebar Controls: Auto-Remove Toggle & Main Spin CTA -->
         <div class="shrink-0 space-y-2 pt-0.5">
             <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-950/75 border border-amber-500/20 hover:border-amber-400/40 cursor-pointer transition">
                 <span class="text-xs font-semibold text-amber-100/90">Escludi dalla ruota dopo il giro</span>
-                <input id="autoRemoveToggle" type="checkbox" class="w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0">
+                <input id="autoRemoveToggle" type="checkbox" class="pointer-events-auto w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0">
             </label>
 
-            <button onclick="triggerSpin()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-700 via-red-600 to-amber-600 hover:from-rose-600 hover:to-amber-500 active:scale-[0.99] text-white font-festive font-black text-sm lg:text-base tracking-wider uppercase border border-amber-300/50 shadow-lg shadow-rose-900/50 transition cursor-pointer flex items-center justify-center gap-2">
+            <button type="button" onclick="triggerSpin()" class="pointer-events-auto w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-700 via-red-600 to-amber-600 hover:from-rose-600 hover:to-amber-500 active:scale-[0.99] text-white font-festive font-black text-sm lg:text-base tracking-wider uppercase border border-amber-300/50 shadow-lg shadow-rose-900/50 transition cursor-pointer flex items-center justify-center gap-2">
                 <svg class="w-5 h-5 text-amber-200" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
                 <span>Gira la Ruota</span>
             </button>
@@ -271,8 +278,8 @@ Gabriele Fontana — Stanza 309</textarea>
     </aside>
 
     <!-- CELEBRATORY CHRISTMAS WINNER MODAL -->
-    <div id="winnerModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-        <div class="modal-animate relative w-full max-w-md bg-gradient-to-b from-[#2b0912] via-[#12261e] to-[#0a1914] border-2 border-amber-400/75 rounded-3xl p-6 sm:p-7 text-center shadow-[0_0_70px_rgba(251,191,36,0.35)]">
+    <div id="winnerModal" class="pointer-events-auto fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="modal-animate pointer-events-auto relative w-full max-w-md bg-gradient-to-b from-[#2b0912] via-[#12261e] to-[#0a1914] border-2 border-amber-400/75 rounded-3xl p-6 sm:p-7 text-center shadow-[0_0_70px_rgba(251,191,36,0.35)]">
 
             <!-- Festive Star / Ornament Badge -->
             <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-rose-600 flex items-center justify-center shadow-lg shadow-amber-500/30 border border-amber-200/60">
@@ -300,14 +307,14 @@ Gabriele Fontana — Stanza 309</textarea>
 
             <!-- Post-Round Actions -->
             <div class="space-y-2.5">
-                <button id="modalRemoveBtn" onclick="removeWinnerAndContinue()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-700 to-red-600 hover:from-rose-600 hover:to-red-500 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-rose-300/30 shadow-lg shadow-rose-900/50 transition flex items-center justify-center gap-2 cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <button id="modalRemoveBtn" type="button" onclick="removeWinnerAndContinue()" class="pointer-events-auto w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-700 to-red-600 hover:from-rose-600 hover:to-red-500 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-rose-300/30 shadow-lg shadow-rose-900/50 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"/>
                     </svg>
-                    <span>Rimuovi dalla ruota e Continua</span>
+                    <span id="modalRemoveBtnLabel">Rimuovi dalla ruota e Continua</span>
                 </button>
 
-                <button onclick="keepWinnerAndContinue()" class="w-full py-3 px-5 rounded-2xl bg-emerald-950/90 hover:bg-emerald-900 border border-amber-500/30 text-amber-100 font-bold text-sm transition cursor-pointer">
+                <button type="button" onclick="keepWinnerAndContinue()" class="pointer-events-auto w-full py-3 px-5 rounded-2xl bg-emerald-950/90 hover:bg-emerald-900 border border-amber-500/30 text-amber-100 font-bold text-sm transition cursor-pointer">
                     Mantieni sulla ruota e Continua
                 </button>
             </div>
@@ -328,14 +335,7 @@ Gabriele Fontana — Stanza 309</textarea>
             { bg: '#fef3c7', text: '#450a0a' }  // Warm Ivory
         ];
 
-        // Application State
-        let allMasterItems = [];       // Every non-empty line in the textarea
-        let items = [];                // Active items currently rendered on the wheel
-        let eliminatedSet = new Set(); // Names eliminated in the current round cycle (still kept in textarea!)
-        let lastWinnerLineIndex = null;
-        let lastWinnerText = null;
-
-        // Wheel Physics State
+        // Single non-duplicated state declarations
         let currentAngle = 0;
         let angularVelocity = 0;
         let isSpinning = false;
@@ -350,31 +350,42 @@ Gabriele Fontana — Stanza 309</textarea>
         const entriesTextarea = document.getElementById('entriesTextarea');
         const participantCountEl = document.getElementById('participantCount');
         const winnerModal = document.getElementById('winnerModal');
+        const modalRemoveBtn = document.getElementById('modalRemoveBtn');
+        const modalRemoveBtnLabel = document.getElementById('modalRemoveBtnLabel');
         const sidebarRemoveLastBtn = document.getElementById('sidebarRemoveLastBtn');
+        const sidebarLastWinnerNameEl = document.getElementById('sidebarLastWinnerName');
         const restartRoundBtn = document.getElementById('restartRoundBtn');
         const extractedSection = document.getElementById('extractedSection');
         const extractedChips = document.getElementById('extractedChips');
         const extractedCountEl = document.getElementById('extractedCount');
 
-        // Index-based round exclusion state aligned to `masterEntries`
-        let masterEntries = [];      // Array of { index: number, text: string } for each non-empty line
-        let excludedIndices = new Set(); // Master indices excluded from the current round's wheel
-        let activeEntries = [];    // Array of { masterIndex: number, text: string } currently on the wheel
+        // Master list & round-exclusion state:
+        // - masterEntries: { index, text } items parsed from non-empty lines in #entriesTextarea
+        // - excludedIndices: Set of master indices excluded from active wheel slices for the current round
+        // - activeEntries: masterEntries.filter(e => !excludedIndices.has(e.index))
+        let masterEntries = [];
+        let excludedIndices = new Set();
+        let activeEntries = [];
+        let prevTextareaValue = null;
         let lastWinnerMasterIndex = null;
         let lastWinnerText = null;
 
         /**
-         * WEB AUDIO API: CHRISTMAS SLEIGH BELLS & CHIME FANFARE (Zero external audio files)
+         * WEB AUDIO API: CHRISTMAS SLEIGH BELLS & CHIME FANFARE (Safe fallback if blocked/unavailable)
          */
         let audioCtx = null;
 
         function ensureAudio() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) audioCtx = new AudioCtx();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
+            try {
+                if (!audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) audioCtx = new AudioCtx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            } catch (e) {
+                audioCtx = null;
             }
         }
 
@@ -385,7 +396,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 if (!audioCtx) return;
 
                 const now = audioCtx.currentTime;
-                // Crisp metallic sleigh-bell / wooden peg chime
                 const osc = audioCtx.createOscillator();
                 const shimmer = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
@@ -395,7 +405,7 @@ Gabriele Fontana — Stanza 309</textarea>
                 osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
 
                 shimmer.type = 'sine';
-                shimmer.frequency.setValueAtTime(2637, now); // E7 sparkle overtone
+                shimmer.frequency.setValueAtTime(2637, now);
                 shimmer.frequency.exponentialRampToValueAtTime(1760, now + 0.045);
 
                 gain.gain.setValueAtTime(0.16, now);
@@ -418,7 +428,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 ensureAudio();
                 if (!audioCtx) return;
 
-                // Festive Jingle / Major Bell Arpeggio (E5 - E5 - E5 - G5 - C5 - D5 - E5)
                 const melody = [
                     { freq: 659.25, time: 0.00, dur: 0.14 },
                     { freq: 659.25, time: 0.14, dur: 0.14 },
@@ -469,9 +478,8 @@ Gabriele Fontana — Stanza 309</textarea>
         }
 
         /**
-         * Reconciles `excludedIndices` whenever the textarea changes so indices stay
-         * strictly within [0, newMaster.length - 1] and preserve exclusions accurately
-         * even when duplicate names exist.
+         * Reconciles `excludedIndices` across edits and duplicate names when the raw textarea
+         * string changes, returning a new Set of valid master indices in `nextMaster`.
          */
         function reconcileExclusions(prevMaster, nextMaster, prevExcluded) {
             const nextExcluded = new Set();
@@ -479,7 +487,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 return nextExcluded;
             }
 
-            // Build queue of previous master indices per normalized text
             const queuesByText = new Map();
             prevMaster.forEach(entry => {
                 if (!queuesByText.has(entry.text)) {
@@ -491,7 +498,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 });
             });
 
-            // Match each line in nextMaster against the earliest available matching line in prevMaster
             nextMaster.forEach(entry => {
                 const queue = queuesByText.get(entry.text);
                 if (queue && queue.length > 0) {
@@ -506,36 +512,37 @@ Gabriele Fontana — Stanza 309</textarea>
         }
 
         /**
-         * REAL-TIME PARSING FROM THE SINGLE MULTI-LINE TEXTAREA
-         * Never mutates the textarea text when removing a winner from the wheel.
+         * Recomputes `activeEntries`, updates `participantCount` and `updateRoundTrackingUI()`,
+         * and immediately redraws the wheel without touching `#entriesTextarea`.
          */
-        function syncItemsFromTextarea() {
-            const rawLines = entriesTextarea.value.split('\n');
-            const nextMaster = [];
-            rawLines.forEach(line => {
-                const trimmed = line.trim();
-                if (trimmed.length > 0) {
-                    nextMaster.push({
-                        index: nextMaster.length,
-                        text: trimmed
-                    });
-                }
-            });
-
-            excludedIndices = reconcileExclusions(masterEntries, nextMaster, excludedIndices);
-            masterEntries = nextMaster;
-
+        function applyWheelExclusions() {
             activeEntries = masterEntries.filter(entry => !excludedIndices.has(entry.index));
-            items = activeEntries.map(entry => entry.text);
 
-            // Keep lastWinnerMasterIndex valid if still present in masterEntries
-            if (
-                lastWinnerMasterIndex !== null &&
-                (lastWinnerMasterIndex < 0 || lastWinnerMasterIndex >= masterEntries.length)
-            ) {
-                lastWinnerMasterIndex = null;
-                lastWinnerText = null;
-                hideSidebarRemoveBtn();
+            if (lastWinnerMasterIndex !== null) {
+                if (lastWinnerMasterIndex < 0 || lastWinnerMasterIndex >= masterEntries.length) {
+                    const fallback = lastWinnerText
+                        ? masterEntries.find(e => e.text === lastWinnerText)
+                        : null;
+                    if (fallback) {
+                        lastWinnerMasterIndex = fallback.index;
+                    } else {
+                        lastWinnerMasterIndex = null;
+                        lastWinnerText = null;
+                        hideSidebarRemoveBtn();
+                    }
+                } else {
+                    const matched = masterEntries[lastWinnerMasterIndex];
+                    if (matched && matched.text) {
+                        lastWinnerText = matched.text;
+                        if (!sidebarRemoveLastBtn.classList.contains('hidden')) {
+                            sidebarLastWinnerNameEl.textContent = lastWinnerText;
+                        }
+                    } else {
+                        lastWinnerMasterIndex = null;
+                        lastWinnerText = null;
+                        hideSidebarRemoveBtn();
+                    }
+                }
             }
 
             participantCountEl.textContent = `${activeEntries.length} / ${masterEntries.length}`;
@@ -543,49 +550,93 @@ Gabriele Fontana — Stanza 309</textarea>
             drawWheel();
         }
 
+        /**
+         * Parses `#entriesTextarea` into `masterEntries` ({ index, text }) and only re-maps
+         * `excludedIndices` when `prevTextareaValue !== entriesTextarea.value`.
+         */
+        function syncItemsFromTextarea() {
+            try {
+                const currentTextareaValue = entriesTextarea.value;
+                const rawLines = currentTextareaValue.split('\n');
+                const nextMaster = [];
+
+                rawLines.forEach(line => {
+                    const trimmed = line.trim();
+                    if (trimmed.length > 0) {
+                        nextMaster.push({
+                            index: nextMaster.length,
+                            text: trimmed
+                        });
+                    }
+                });
+
+                if (prevTextareaValue === null) {
+                    excludedIndices = new Set();
+                } else if (prevTextareaValue !== currentTextareaValue) {
+                    excludedIndices = reconcileExclusions(masterEntries, nextMaster, excludedIndices);
+                }
+
+                prevTextareaValue = currentTextareaValue;
+                masterEntries = nextMaster;
+                applyWheelExclusions();
+            } catch (e) {
+                console.error('Error syncing textarea items:', e);
+            }
+        }
+
         function shuffleLines() {
             if (isSpinning || masterEntries.length < 2) return;
-            const lines = masterEntries.map(e => e.text);
-            for (let i = lines.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [lines[i], lines[j]] = [lines[j], lines[i]];
+            try {
+                const lines = masterEntries.map(e => e.text);
+                for (let i = lines.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [lines[i], lines[j]] = [lines[j], lines[i]];
+                }
+                const nextValue = lines.join('\n');
+                const nextMaster = lines.map((text, idx) => ({ index: idx, text }));
+                excludedIndices = reconcileExclusions(masterEntries, nextMaster, excludedIndices);
+                masterEntries = nextMaster;
+                prevTextareaValue = nextValue;
+                entriesTextarea.value = nextValue;
+                lastWinnerMasterIndex = null;
+                lastWinnerText = null;
+                hideSidebarRemoveBtn();
+                applyWheelExclusions();
+            } catch (e) {
+                console.error('Error shuffling lines:', e);
             }
-            entriesTextarea.value = lines.join('\n');
-            lastWinnerMasterIndex = null;
-            lastWinnerText = null;
-            hideSidebarRemoveBtn();
-            syncItemsFromTextarea();
         }
 
         /**
-         * Exclude a specific master-list index from the wheel ONLY (textarea remains untouched)
+         * Excludes `masterIdx` from the wheel immediately while leaving the name in `#entriesTextarea`.
          */
         function excludeMasterIndexFromWheel(masterIdx) {
             if (
                 typeof masterIdx !== 'number' ||
+                !Number.isInteger(masterIdx) ||
                 masterIdx < 0 ||
                 masterIdx >= masterEntries.length
             ) {
-                return;
+                return false;
             }
             excludedIndices.add(masterIdx);
-            syncItemsFromTextarea();
+            applyWheelExclusions();
+            return true;
         }
 
         /**
-         * Restore a single excluded participant back onto the wheel by master index
+         * Restores a single excluded entry back onto the wheel.
          */
         function restoreExcludedIndex(masterIdx) {
             if (isSpinning) return;
             if (excludedIndices.has(masterIdx)) {
                 excludedIndices.delete(masterIdx);
-                syncItemsFromTextarea();
+                applyWheelExclusions();
             }
         }
 
         /**
-         * Restart the full round: clear `excludedIndices` so every name in the textarea
-         * immediately reappears on the wheel without retyping anything.
+         * Clears all round exclusions so every entry in `#entriesTextarea` returns to the wheel.
          */
         function restartFullRound() {
             if (isSpinning || excludedIndices.size === 0) return;
@@ -593,7 +644,7 @@ Gabriele Fontana — Stanza 309</textarea>
             lastWinnerMasterIndex = null;
             lastWinnerText = null;
             hideSidebarRemoveBtn();
-            syncItemsFromTextarea();
+            applyWheelExclusions();
         }
 
         function updateRoundTrackingUI() {
@@ -615,12 +666,12 @@ Gabriele Fontana — Stanza 309</textarea>
 
             sortedExcludedIndices.forEach(masterIdx => {
                 const entry = masterEntries[masterIdx];
-                if (!entry) return;
+                if (!entry || !entry.text) return;
 
                 const chip = document.createElement('button');
                 chip.type = 'button';
-                chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-900/75 hover:bg-emerald-800 border border-rose-400/35 hover:border-emerald-400/50 text-[11px] text-rose-100 hover:text-white transition cursor-pointer max-w-full';
-                chip.title = `Clicca per rimettere "${entry.text}" sulla ruota`;
+                chip.className = 'pointer-events-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-900/75 hover:bg-emerald-800 border border-rose-400/35 hover:border-emerald-400/50 text-[11px] text-rose-100 hover:text-white transition cursor-pointer max-w-full';
+                chip.title = `"${entry.text}" resta nella lista. Clicca per reinserire solo questo nome.`;
                 chip.onclick = () => restoreExcludedIndex(masterIdx);
 
                 const labelSpan = document.createElement('span');
@@ -638,27 +689,31 @@ Gabriele Fontana — Stanza 309</textarea>
         }
 
         /**
-         * DYNAMIC MAX-SIZE WHEEL SIZING VIA RESIZE OBSERVER
+         * DYNAMIC MAX-SIZE WHEEL SIZING VIA RESIZE OBSERVER + DPR SCALING
          */
         function resizeWheelCanvas() {
-            const rect = wheelStage.getBoundingClientRect();
-            const maxDim = Math.min(rect.width, rect.height) - 8;
-            const size = Math.max(220, Math.floor(maxDim));
+            try {
+                const rect = wheelStage.getBoundingClientRect();
+                const maxDim = Math.min(rect.width, rect.height) - 8;
+                const size = Math.max(220, Math.floor(maxDim));
 
-            const dpr = window.devicePixelRatio || 1;
-            wheelCanvas.style.width = `${size}px`;
-            wheelCanvas.style.height = `${size}px`;
-            wheelCanvas.width = Math.floor(size * dpr);
-            wheelCanvas.height = Math.floor(size * dpr);
+                const dpr = window.devicePixelRatio || 1;
+                wheelCanvas.style.width = `${size}px`;
+                wheelCanvas.style.height = `${size}px`;
+                wheelCanvas.width = Math.floor(size * dpr);
+                wheelCanvas.height = Math.floor(size * dpr);
 
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            drawWheel();
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                drawWheel();
+            } catch (e) {}
         }
 
-        const stageObserver = new ResizeObserver(() => {
-            resizeWheelCanvas();
-        });
-        stageObserver.observe(wheelStage);
+        if (typeof ResizeObserver !== 'undefined') {
+            const stageObserver = new ResizeObserver(() => {
+                resizeWheelCanvas();
+            });
+            stageObserver.observe(wheelStage);
+        }
 
         /**
          * RENDER FESTIVE CHRISTMAS WHEEL
@@ -713,7 +768,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 ctx.fillStyle = paletteItem.bg;
                 ctx.fill();
 
-                // Velvet radial shading
                 const radialDepth = ctx.createRadialGradient(cx, cy, outerRadius * 0.14, cx, cy, outerRadius);
                 radialDepth.addColorStop(0, 'rgba(0, 0, 0, 0.24)');
                 radialDepth.addColorStop(0.75, 'rgba(255, 255, 255, 0.05)');
@@ -721,7 +775,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 ctx.fillStyle = radialDepth;
                 ctx.fill();
 
-                // Crisp Gold Divider Line
                 ctx.lineWidth = count > 28 ? 1 : 2;
                 ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
                 ctx.stroke();
@@ -872,8 +925,10 @@ Gabriele Fontana — Stanza 309</textarea>
             if (winSliceIdx < 0 || winSliceIdx >= activeEntries.length) return;
 
             const winningEntry = activeEntries[winSliceIdx];
+            if (!winningEntry || !winningEntry.text || !winningEntry.text.trim()) return;
+
             lastWinnerMasterIndex = winningEntry.masterIndex;
-            lastWinnerText = winningEntry.text;
+            lastWinnerText = winningEntry.text.trim();
 
             playChristmasFanfare();
             triggerFestiveBurst();
@@ -887,24 +942,61 @@ Gabriele Fontana — Stanza 309</textarea>
             }
         }
 
+        function resolveWinnerMasterIndex() {
+            if (
+                typeof lastWinnerMasterIndex === 'number' &&
+                Number.isInteger(lastWinnerMasterIndex) &&
+                lastWinnerMasterIndex >= 0 &&
+                lastWinnerMasterIndex < masterEntries.length
+            ) {
+                return lastWinnerMasterIndex;
+            }
+            if (lastWinnerText) {
+                const activeMatch = activeEntries.find(e => e.text === lastWinnerText);
+                if (activeMatch) return activeMatch.masterIndex;
+
+                const masterMatch = masterEntries.find(e => e.text === lastWinnerText);
+                if (masterMatch) return masterMatch.index;
+            }
+            return null;
+        }
+
         /**
          * CELEBRATORY WINNER MODAL & POST-ROUND EXCLUSION
          */
         function openWinnerModal(winnerName, alreadyRemoved) {
+            const safeWinner = (typeof winnerName === 'string' && winnerName.trim())
+                ? winnerName.trim()
+                : (typeof lastWinnerText === 'string' && lastWinnerText.trim()
+                    ? lastWinnerText.trim()
+                    : null);
+
+            if (!safeWinner) return;
+
             const currentPrize = document.getElementById('prizeInput').value.trim() || "Premio di Natale";
-            document.getElementById('modalWinnerName').textContent = winnerName;
+            document.getElementById('modalWinnerName').textContent = safeWinner;
             document.getElementById('modalPrizeDisplay').textContent = currentPrize;
 
-            const removeBtn = document.getElementById('modalRemoveBtn');
-            removeBtn.classList.toggle('hidden', alreadyRemoved);
+            const resolvedIdx = resolveWinnerMasterIndex();
+            const isAlreadyExcluded = alreadyRemoved ||
+                (resolvedIdx !== null && excludedIndices.has(resolvedIdx));
+
+            modalRemoveBtn.classList.remove('hidden');
+            modalRemoveBtn.disabled = isAlreadyExcluded || resolvedIdx === null;
+            modalRemoveBtn.classList.toggle('opacity-55', modalRemoveBtn.disabled);
+            modalRemoveBtn.classList.toggle('pointer-events-none', modalRemoveBtn.disabled);
+            modalRemoveBtnLabel.textContent = isAlreadyExcluded
+                ? 'Escluso dalla ruota — Continua'
+                : 'Rimuovi dalla ruota e Continua';
 
             winnerModal.classList.remove('hidden');
             winnerModal.classList.add('flex');
         }
 
         function removeWinnerAndContinue() {
-            if (lastWinnerMasterIndex !== null) {
-                excludeMasterIndexFromWheel(lastWinnerMasterIndex);
+            const targetIdx = resolveWinnerMasterIndex();
+            if (targetIdx !== null) {
+                excludeMasterIndexFromWheel(targetIdx);
             }
             lastWinnerText = null;
             lastWinnerMasterIndex = null;
@@ -914,20 +1006,27 @@ Gabriele Fontana — Stanza 309</textarea>
 
         function keepWinnerAndContinue() {
             closeModalOnly();
-            if (
-                lastWinnerMasterIndex !== null &&
-                !excludedIndices.has(lastWinnerMasterIndex) &&
-                lastWinnerText
-            ) {
-                document.getElementById('sidebarLastWinnerName').textContent = lastWinnerText;
+            const targetIdx = resolveWinnerMasterIndex();
+            const safeName = (typeof lastWinnerText === 'string' && lastWinnerText.trim())
+                ? lastWinnerText.trim()
+                : (targetIdx !== null && masterEntries[targetIdx] ? masterEntries[targetIdx].text : '');
+
+            if (targetIdx !== null && !excludedIndices.has(targetIdx) && safeName) {
+                lastWinnerMasterIndex = targetIdx;
+                lastWinnerText = safeName;
+                sidebarLastWinnerNameEl.textContent = safeName;
+                sidebarRemoveLastBtn.disabled = false;
                 sidebarRemoveLastBtn.classList.remove('hidden');
                 sidebarRemoveLastBtn.classList.add('inline-flex');
+            } else {
+                hideSidebarRemoveBtn();
             }
         }
 
         function removeLastWinnerFromWheel() {
-            if (lastWinnerMasterIndex !== null) {
-                excludeMasterIndexFromWheel(lastWinnerMasterIndex);
+            const targetIdx = resolveWinnerMasterIndex();
+            if (targetIdx !== null) {
+                excludeMasterIndexFromWheel(targetIdx);
             }
             lastWinnerText = null;
             lastWinnerMasterIndex = null;
@@ -935,6 +1034,7 @@ Gabriele Fontana — Stanza 309</textarea>
         }
 
         function hideSidebarRemoveBtn() {
+            sidebarLastWinnerNameEl.textContent = '';
             sidebarRemoveLastBtn.classList.add('hidden');
             sidebarRemoveLastBtn.classList.remove('inline-flex');
         }
@@ -992,7 +1092,6 @@ Gabriele Fontana — Stanza 309</textarea>
         function renderFxLoop() {
             fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
 
-            // 1. Gentle Ambient Snow
             for (const s of snowflakes) {
                 s.x += s.vx;
                 s.y += s.vy;
@@ -1011,7 +1110,6 @@ Gabriele Fontana — Stanza 309</textarea>
                 fxCtx.restore();
             }
 
-            // 2. Celebratory Confetti Particles
             for (let i = confetti.length - 1; i >= 0; i--) {
                 const c = confetti[i];
                 c.x += c.vx;
@@ -1039,7 +1137,7 @@ Gabriele Fontana — Stanza 309</textarea>
         }
 
         /**
-         * KEYBOARD SHORTCUTS & WINDOW INITIALIZATION
+         * KEYBOARD SHORTCUTS & CLEAN INITIALIZATION
          */
         window.addEventListener('resize', () => {
             resizeWheelCanvas();
@@ -1048,7 +1146,7 @@ Gabriele Fontana — Stanza 309</textarea>
         });
 
         window.addEventListener('keydown', (e) => {
-            const activeTag = document.activeElement.tagName.toLowerCase();
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
             if (e.code === 'Space' && activeTag !== 'input' && activeTag !== 'textarea') {
                 e.preventDefault();
                 if (!winnerModal.classList.contains('hidden')) {
@@ -1059,12 +1157,21 @@ Gabriele Fontana — Stanza 309</textarea>
             }
         });
 
-        window.onload = function () {
-            initSnowflakes();
-            renderFxLoop();
-            syncItemsFromTextarea();
-            resizeWheelCanvas();
-        };
+        function initializeApp() {
+            try {
+                initSnowflakes();
+                renderFxLoop();
+                syncItemsFromTextarea();
+                resizeWheelCanvas();
+            } catch (e) {
+                console.error('Initialization error:', e);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initializeApp);
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            initializeApp();
+        }
     </script>
 </body>
 </html>
